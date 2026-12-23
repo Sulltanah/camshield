@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CamShield Admin</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Map: Leaflet + Leaflet.draw -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <div id="login-view" class="login hidden">
+    <form id="login-form" class="login-card">
+      <div class="brand">
+        <img src="logo.svg" alt="" width="34" height="34">
+        <span>CamShield</span>
+        <span class="tag">ADMIN</span>
+      </div>
+      <h1>Sign in</h1>
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" autocomplete="username" required>
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error hidden"></p>
+      <button type="submit" class="btn btn-primary">Sign in</button>
+    </form>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="logo.svg" alt="" width="30" height="30">
+          <span>CamShield</span>
+          <span class="tag">ADMIN</span>
+        </div>
+        <nav aria-label="Main">
+          <a href="#overview" data-page="overview">Overview</a>
+          <a href="#zones" data-page="zones">Zones</a>
+          <a href="#devices" data-page="devices">Devices</a>
+          <a href="#events" data-page="events">Event log</a>
+        </nav>
+        <div class="topbar-actions">
+          <a href="#enroll" class="btn btn-primary btn-sm">Enroll a device</a>
+          <button id="logout" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- ---------- OVERVIEW ---------- -->
+      <section id="page-overview" class="page">
+        <div class="page-head">
+          <div>
+            <h1>Overview</h1>
+            <p class="muted" id="signed-in-as"></p>
+          </div>
+          <div class="live"><span class="dot dot-green"></span>Live</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="stat-label">Active zones</div><div class="stat-value"><span id="stat-zones">0</span> <small id="stat-zones-total">of 0</small></div></div>
+          <div class="stat"><div class="stat-label">Managed devices</div><div class="stat-value"><span id="stat-devices">0</span> <small id="stat-online">0 online</small></div></div>
+          <div class="stat stat-red"><div class="stat-label">Cameras locked now</div><div class="stat-value" id="stat-locked">0</div></div>
+          <div class="stat stat-green"><div class="stat-label">Cameras unlocked</div><div class="stat-value" id="stat-unlocked">0</div></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-head"><h2>Zones</h2><a href="#zones">Manage</a></div>
+            <div id="overview-zones" class="list"></div>
+          </div>
+          <div class="card map-card">
+            <div id="overview-map" class="map"></div>
+            <div class="legend">
+              <span><i class="sw sw-zone"></i>Restricted zone</span>
+              <span><i class="sw sw-off"></i>Inactive zone</span>
+              <span><i class="sw-dot red"></i>Locked</span>
+              <span><i class="sw-dot green"></i>Unlocked</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Live events</h2><a href="#events">Event log</a></div>
+            <div id="overview-events" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- ZONES ---------- -->
+      <section id="page-zones" class="page hidden">
+        <div class="page-head">
+          <div>
+            <h1>Zones</h1>
+            <p class="muted">Draw restricted areas on the map. Devices inside an active zone have their camera turned off.</p>
+          </div>
+          <button id="new-zone" class="btn btn-primary" type="button">+ New zone</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card map-card tall">
+            <div id="zones-map" class="map"></div>
+            <div id="draw-hint" class="map-hint hidden">Click the map to add points. Click the first point to close the shape.</div>
+          </div>
+
+          <div class="card side">
+            <!-- Zone editor (new or edit) -->
+            <form id="zone-form" class="zone-form hidden">
+              <h2 id="zone-form-title">New zone</h2>
+              <label for="zone-name">Zone name</label>
+              <input id="zone-name" type="text" placeholder="e.g. Research Lab B" required>
+              <label class="check"><input id="zone-active" type="checkbox" checked> Active (lock camera inside)</label>
+              <div class="muted small" id="zone-points-info"></div>
+              <div id="zone-points" class="points"></div>
+              <p id="zone-error" class="error hidden"></p>
+              <div class="row-btns">
+                <button type="button" id="zone-cancel" class="btn btn-ghost">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save zone</button>
+              </div>
+            </form>
+
+            <div id="zones-list-wrap">
+              <h2>All zones</h2>
+              <div id="zones-list" class="list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- DEVICES ---------- -->
+      <section id="page-devices" class="page hidden">
+        <div class="page-head">
+          <div>
+            <h1>Devices</h1>
+            <p class="muted">Company phones linked to CamShield.</p>
+          </div>
+          <a href="#enroll" class="btn btn-primary">Enroll a device</a>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Assigned to</th><th>Device</th><th>Camera</th><th>Current zone</th><th>Last seen</th><th></th></tr></thead>
+              <tbody id="devices-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- EVENTS ---------- -->
+      <section id="page-events" class="page hidden">
+        <div class="page-head">
+          <div>
+            <h1>Event log</h1>
+            <p class="muted">Every time a device enters or leaves a zone. Latest 200 events.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Employee</th><th>Event</th><th>Zone</th><th>Camera</th></tr></thead>
+              <tbody id="events-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- ENROLL ---------- -->
+      <section id="page-enroll" class="page hidden">
+        <div class="page-head">
+          <div>
+            <h1>Enroll a device</h1>
+            <p class="muted">Link a company phone to an employee with a one-time pairing code.</p>
+          </div>
+        </div>
+        <div class="grid-2 even">
+          <form id="enroll-form" class="card">
+            <h2>1 · Who is this phone for?</h2>
+            <label for="emp-name">Employee name</label>
+            <input id="emp-name" type="text" required>
+            <label for="emp-id">Employee ID <span class="muted">(optional)</span></label>
+            <input id="emp-id" type="text">
+            <fieldset class="protect">
+              <legend>Protection on this phone</legend>
+              <label class="check"><input id="p-location" type="checkbox" checked> Keep location always on</label>
+              <label class="check"><input id="p-mock" type="checkbox" checked> Lock camera if fake GPS is detected</label>
+              <label class="check"><input id="p-uninstall" type="checkbox"> Block uninstalling CamShield</label>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">Create pairing code</button>
+          </form>
+
+          <div class="card">
+            <h2>2 · Enter this code on the phone</h2>
+            <div id="code-box" class="code-box">
+              <div class="muted">Create a code to see it here.</div>
+            </div>
+            <ol class="steps">
+              <li><b>Open CamShield on the phone.</b><span>It asks for a pairing code the first time it runs.</span></li>
+              <li><b>Enter the 6 digits.</b><span>The phone links to the employee and appears in Devices.</span></li>
+            </ol>
+            <p class="note">The phone must already be set up as a managed device (Device Owner). This is a one-time step done by IT.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="setup-warning" class="setup hidden">
+    <h1>Firebase isn't set up yet</h1>
+    <p>Open <code>js/firebase-config.js</code> and paste your Firebase web app config. See README.md.</p>
+  </div>
+
+  <script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamShield — Turn the camera off where it matters</title>
+<meta name="claude:search" content="Project website for CamShield, a graduation project that blocks the camera on managed Android phones inside restricted zones. It has an interactive demo where you drag a phone on a map and watch the camera lock or unlock, plus screenshots, results and team links. Dark landing page in English and Arabic.">
+<meta name="description" content="CamShield blocks the camera for every app on company-managed Android phones while they are inside a restricted zone, and turns it back on automatically when they leave. Graduation project, Imam Mohammad Ibn Saud Islamic University.">
+<meta name="author" content="Sultanah Alotaibi, Taif Alshahrani">
+<meta name="theme-color" content="#0E0F13">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://sulltanah.github.io/camshield/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CamShield — Turn the camera off where it matters">
+<meta property="og:description" content="Location-based camera control for managed Android devices: draw a zone on a map, and phones inside it lose the camera automatically.">
+<meta property="og:image" content="https://sulltanah.github.io/camshield/assets/og-image.jpg">
+<meta property="og:url" content="https://sulltanah.github.io/camshield/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="CamShield home"><img src="assets/logo.png" alt="" width="34" height="34"><span>CamShield</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#problem" data-i18n="nav.problem">The problem</a>
+      <a href="#demo" data-i18n="nav.demo">Demo</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#screens" data-i18n="nav.screens">Screens</a>
+      <a href="#results" data-i18n="nav.results">Results</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Sulltanah/camshield" target="_blank" rel="noopener" data-i18n="nav.code">Source code</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span class="lang-ar">العربية</span><span class="lang-en">English</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Graduation project (B.Sc. Information Technology)</span>
+      <h1><span data-i18n="hero.h1a">Turn the camera off</span><br><span class="accent" data-i18n="hero.h1b">where it matters.</span></h1>
+      <p class="lede" data-i18n="hero.lede">CamShield blocks the camera for every app on company-managed Android phones while they're inside a restricted zone, and turns it back on automatically when they leave. No extra hardware, and no one has to collect phones at the door.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#demo" data-i18n="hero.cta1">Try the demo</a>
+        <a class="btn btn-ghost" href="https://github.com/Sulltanah/camshield" target="_blank" rel="noopener" data-i18n="hero.cta3">Source code</a>
+      </div>
+      <p class="fine" data-i18n="hero.fine">Built and tested on a real Android phone · Imam Mohammad Ibn Saud Islamic University · 2026</p>
+    </div>
+    <figure class="hero-visual" aria-label="CamShield on a real phone: locked inside a zone and unlocked outside">
+      <div class="phone p1"><img src="assets/screens/phone-locked.webp" alt="CamShield app on a real phone showing Camera locked inside a restricted zone" width="560" height="1151" fetchpriority="high"></div>
+      <div class="phone p2"><img src="assets/screens/phone-unlocked.webp" alt="CamShield app showing Camera unlocked outside all zones" width="560" height="1151"></div>
+      <div class="float f1"><span class="dot red"></span><span data-i18n="hero.in">Inside a zone</span><b data-i18n="hero.locked">Locked</b></div>
+      <div class="float f2"><span class="dot green"></span><span data-i18n="hero.out">Outside</span><b data-i18n="hero.unlocked">Unlocked</b></div>
+    </figure>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="prob.eyebrow">The problem</span>
+    <h2 data-i18n="prob.h2">One photo is enough to leak what a room protects.</h2>
+    <div class="cards3">
+      <article class="card">
+        <span class="k" data-i18n="prob.k1">The ideal</span>
+        <h3 data-i18n="prob.h1">No photos in sensitive rooms</h3>
+        <p data-i18n="prob.p1">Protection that works by itself, while the phone stays useful everywhere else.</p>
+      </article>
+      <article class="card">
+        <span class="k" data-i18n="prob.k2">The reality</span>
+        <h3 data-i18n="prob.h2b">Signs, rules and lockers</h3>
+        <p data-i18n="prob.p2">Rules get forgotten, guards can't watch everyone, and lockers take the whole phone away.</p>
+      </article>
+      <article class="card card-red">
+        <span class="k" data-i18n="prob.k3">The consequence</span>
+        <h3 data-i18n="prob.h3">Leaks that can't be recalled</h3>
+        <p data-i18n="prob.p3">Research, security layouts, patient data and confidential documents can leave the building in seconds.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="sec sec-demo" id="demo">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="demo.eyebrow">Interactive demo</span>
+    <h2 data-i18n="demo.h2">Move the phone. Watch the camera.</h2>
+    <p class="sub" data-i18n="demo.sub">Drag the phone around the map. Every 5 seconds, the real app makes this same decision from the phone's location.</p>
+    <div class="demo-grid">
+      <div class="map-card">
+        <svg id="map" viewBox="0 0 700 440" role="application" aria-label="Map with a restricted zone. Drag the phone, or focus it and use the arrow keys.">
+          <defs>
+            <pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#232731" stroke-width="1.2"/></pattern>
+          </defs>
+          <rect width="700" height="440" fill="#14161C"/>
+          <rect width="700" height="440" fill="url(#grid)"/>
+          <path d="M0 300 C140 280 260 330 420 300 S620 250 700 270" fill="none" stroke="#262B36" stroke-width="18"/>
+          <path d="M120 0 C150 120 110 260 160 440" fill="none" stroke="#262B36" stroke-width="14"/>
+          <polygon id="zone" points="250,70 520,95 570,250 470,355 290,330 215,200" fill="rgba(239,83,80,.12)" stroke="#EF5350" stroke-width="3" stroke-linejoin="round"/>
+          <text id="zoneLabel" x="392" y="210" text-anchor="middle" class="zl" data-i18n="demo.zone">RESTRICTED ZONE</text>
+          <line id="ray" x1="0" y1="0" x2="700" y2="0" stroke="#F4F4F5" stroke-width="1.5" stroke-dasharray="6 6" opacity=".55"/>
+          <g id="hits"></g>
+          <circle id="acc" r="30" fill="rgba(93,187,133,.12)" stroke="#5DBB85" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <g id="phone" tabindex="0" class="phone-g">
+            <rect x="-15" y="-26" width="30" height="52" rx="7" fill="#0E0F13" stroke="#F4F4F5" stroke-width="3"/>
+            <circle id="phoneDot" cx="0" cy="2" r="7" fill="#5DBB85"/>
+          </g>
+        </svg>
+        <div class="controls">
+          <label class="ctl"><span data-i18n="demo.acc">GPS accuracy</span>
+            <input id="accRange" type="range" min="5" max="60" value="25"><b id="accVal">25 m</b></label>
+          <label class="ctl toggle"><input id="fakeGps" type="checkbox"><span class="sw"></span><span data-i18n="demo.fake">Fake GPS app turned on</span></label>
+        </div>
+        <p class="note" data-i18n="demo.note">A simulation of CamShield's decision rule. It doesn't use your location.</p>
+      </div>
+      <aside class="status-card" aria-live="polite">
+        <div class="status" id="status">
+          <div class="cam" id="camIcon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="6" y="14" width="36" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M17 14l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="27" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/><line id="camSlash" x1="7" y1="8" x2="41" y2="44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <b id="stTitle">Camera unlocked</b>
+            <span id="stReason">Outside all zones</span>
+          </div>
+        </div>
+        <span class="k" data-i18n="demo.rule">Decision rule (every 5 s)</span>
+        <ol class="rules" id="rules">
+          <li data-r="1"><span data-i18n="rule.1">Fake GPS detected</span><em class="lk">LOCK</em></li>
+          <li data-r="2"><span data-i18n="rule.2">Inside an active zone</span><em class="lk">LOCK</em></li>
+          <li data-r="3"><span data-i18n="rule.3">Distance to the edge ≤ GPS accuracy</span><em class="lk">LOCK</em></li>
+          <li data-r="4"><span data-i18n="rule.4">Otherwise</span><em class="ul">UNLOCK</em></li>
+        </ol>
+        <div class="ray-box">
+          <span class="k" data-i18n="demo.raycast">Ray casting</span>
+          <p id="rayText">0 crossings → even → outside</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
+    <h2 data-i18n="how.h2">Three parts that stay in sync.</h2>
+    <div class="cards3 how">
+      <article class="card">
+        <span class="num">1</span>
+        <h3 data-i18n="how.h1">Admin dashboard</h3>
+        <p data-i18n="how.p1">Admins draw restricted zones as polygons on a map, enroll company phones with a one-time pairing code, and follow each phone's camera state and entry and exit events live.</p>
+        <span class="tech">HTML · JavaScript · Leaflet</span>
+      </article>
+      <article class="card">
+        <span class="num">2</span>
+        <h3 data-i18n="how.h2c">Cloud</h3>
+        <p data-i18n="how.p2">Firebase keeps zones, devices and events in sync in real time. Security rules let only approved admins change zones, and pairing codes are checked on the server.</p>
+        <span class="tech">Firebase Auth · Cloud Firestore</span>
+      </article>
+      <article class="card">
+        <span class="num">3</span>
+        <h3 data-i18n="how.h3">Managed phone</h3>
+        <p data-i18n="how.p3">The app runs as the phone's Device Owner. It checks the location every 5 seconds, tests it against each zone with ray casting and a GPS-accuracy safety margin, and blocks the camera for all apps.</p>
+        <span class="tech">Kotlin · DevicePolicyManager</span>
+      </article>
+    </div>
+    <div class="hard">
+      <h3 data-i18n="how.hardh">Hard to get around</h3>
+      <ul class="checks">
+        <li data-i18n="how.c1">Can't be uninstalled or force-stopped</li>
+        <li data-i18n="how.c2">Fake GPS apps are detected, and the camera stays locked</li>
+        <li data-i18n="how.c3">No internet? Zones are saved on the phone, so it stays locked</li>
+        <li data-i18n="how.c4">A camera that's already open goes black when the lock starts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="sec" id="screens">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="scr.eyebrow">Screens</span>
+    <h2 data-i18n="scr.h2">From the admin's map to the phone in your hand.</h2>
+    <div class="dash-grid">
+      <figure class="shot wide"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>CamShield · Admin</span></div><img src="assets/screens/dash-zone.webp" alt="Admin dashboard: a restricted zone drawn as a polygon on a map" width="1600" height="844"></div><figcaption data-i18n="scr.c1">Draw a restricted zone on the map</figcaption></figure>
+      <figure class="shot wide"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>CamShield · Admin</span></div><img src="assets/screens/dash-enroll.webp" alt="Admin dashboard: enrolling a phone with a six-digit pairing code" width="1600" height="1041"></div><figcaption data-i18n="scr.c2">Enroll a phone with a one-time pairing code</figcaption></figure>
+    </div>
+    <div class="phone-grid">
+      <figure class="shot"><div class="phone sm"><img src="assets/screens/phone-locked.webp" alt="Camera locked inside a zone" width="560" height="1151"></div><figcaption data-i18n="scr.c3">Inside a zone: camera locked</figcaption></figure>
+      <figure class="shot"><div class="phone sm"><img src="assets/screens/phone-unlocked.webp" alt="Camera unlocked outside all zones" width="560" height="1151"></div><figcaption data-i18n="scr.c4">Outside: camera unlocked</figcaption></figure>
+      <figure class="shot"><div class="phone sm"><img src="assets/screens/phone-blocked.webp" alt="Android message: the security policy prevents use of the camera" width="560" height="1152"></div><figcaption data-i18n="scr.c5">Opening the Camera app is refused</figcaption></figure>
+      <figure class="shot"><div class="phone sm"><img src="assets/screens/phone-uninstall.webp" alt="Android app info for CamShield with Uninstall and Force stop greyed out" width="560" height="1152"></div><figcaption data-i18n="scr.c6">Uninstall and Force stop are greyed out</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="res.eyebrow">Results</span>
+    <h2 data-i18n="res.h2">Tested in code and on a real phone.</h2>
+    <div class="stats">
+      <div class="stat"><b class="green">13/13</b><span data-i18n="res.s1">unit tests passed</span></div>
+      <div class="stat"><b class="green">19/19</b><span data-i18n="res.s2">security rule tests</span></div>
+      <div class="stat"><b class="green">9/9</b><span data-i18n="res.s3">pairing tests</span></div>
+      <div class="stat"><b>3.2 µs</b><span data-i18n="res.s4">to check a phone against 20 zones</span></div>
+    </div>
+    <ul class="checks two">
+      <li data-i18n="res.c1">Polygon check correct for convex, concave and invalid zones</li>
+      <li data-i18n="res.c2">5 m outside an edge: locked at 12 m GPS accuracy, unlocked at 3 m</li>
+      <li data-i18n="res.c3">Real phone: every camera app blocked inside a zone</li>
+      <li data-i18n="res.c4">Real phone: stays locked with fake GPS and with no internet</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec-last" id="about">
+  <div class="wrap">
+    <div class="stack">
+      <span class="eyebrow" data-i18n="stack.eyebrow">Built with</span>
+      <ul class="chips">
+        <li>Kotlin</li><li>Android Device Owner</li><li>DevicePolicyManager</li><li>Fused Location Provider</li><li>Ray casting</li>
+        <li>Firebase Authentication</li><li>Cloud Firestore</li><li>Security Rules</li><li>JavaScript</li><li>Leaflet</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span><b>CamShield</b> — <span data-i18n="foot.team">by <a href="https://www.linkedin.com/in/alotaibi-sultanah" target="_blank" rel="noopener">Sultanah Alotaibi</a> and <a href="https://www.linkedin.com/in/taif-alshahrani-1aba66324/" target="_blank" rel="noopener">Taif Alshahrani</a>, supervised by Hend Alhedaithy · Imam Mohammad Ibn Saud Islamic University</span></span>
+    <span class="copy small" data-i18n="foot.c">© 2026 Sultanah Alotaibi and Taif Alshahrani.</span>
+  </div>
+</footer>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

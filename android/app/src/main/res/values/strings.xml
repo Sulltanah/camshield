@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CamShield</string>
+    <string name="admin_description">Lets CamShield turn the camera off inside restricted zones.</string>
+    <string name="managed_device">Managed device</string>
+
+    <!-- Status -->
+    <string name="camera_locked">Camera locked</string>
+    <string name="camera_unlocked">Camera unlocked</string>
+    <string name="badge_restricted">Restricted zone</string>
+    <string name="badge_outside">Outside all zones</string>
+    <string name="badge_fake">Fake location detected</string>
+    <string name="badge_waiting">Checking location…</string>
+    <string name="sub_inside">You\'re inside %1$s</string>
+    <string name="sub_near_edge">You\'re at the edge of %1$s</string>
+    <string name="sub_fake">A fake GPS app was detected</string>
+    <string name="sub_outside">You\'re not in a restricted zone</string>
+    <string name="sub_waiting">Waiting for the first location fix</string>
+
+    <string name="row_zone">Zone</string>
+    <string name="row_nearest">Nearest zone</string>
+    <string name="row_locked_since">Locked since</string>
+    <string name="row_last_change">Last change</string>
+    <string name="row_location">Location</string>
+    <string name="nearest_value">%1$s · %2$s</string>
+    <string name="none">None</string>
+    <string name="updated_just_now">Updated just now</string>
+
+    <string name="note_locked">All camera apps are off while you\'re in this zone. The camera turns back on automatically when you leave.</string>
+    <string name="note_unlocked">Your organization turns the camera off inside restricted zones. This screen changes when you enter one.</string>
+    <string name="linked_to">Linked to %1$s</string>
+
+    <!-- Testing panel -->
+    <string name="testing_panel">TESTING</string>
+    <string name="owner_label">Device Owner</string>
+    <string name="owner_yes">Yes</string>
+    <string name="owner_no">Not yet</string>
+    <string name="owner_help">Run on the computer, then reopen the app:\n\nadb shell dpm set-device-owner com.camshield.app/.AdminReceiver</string>
+    <string name="btn_release">Remove Device Owner (testing only)</string>
+    <string name="toast_released">Device Owner removed. You can uninstall the app now.</string>
+
+    <!-- Pairing -->
+    <string name="pair_title">Link this phone</string>
+    <string name="pair_subtitle">Enter the 6-digit code from your administrator.</string>
+    <string name="pair_label">Pairing code</string>
+    <string name="pair_hint">000000</string>
+    <string name="pair_button">Link phone</string>
+    <string name="pair_linking">Linking…</string>
+    <string name="pair_note">You only do this once. After linking, CamShield runs on its own and you won\'t need to sign in.</string>
+    <string name="pair_error_format">Enter all 6 digits.</string>
+    <string name="pair_error_not_found">This code doesn\'t exist. Check it with your administrator.</string>
+    <string name="pair_error_used">This code was already used. Ask for a new one.</string>
+    <string name="pair_error_expired">This code has expired. Ask for a new one.</string>
+    <string name="pair_error_invalid">This code is wrong, has expired or was already used. Ask your administrator for a new one.</string>
+    <string name="pair_error_network">Couldn\'t connect. Check the internet and try again.</string>
+
+    <!-- Notification -->
+    <string name="notif_channel">Camera protection</string>
+    <string name="notif_starting">Checking location…</string>
+    <string name="notif_locked">Camera locked · %1$s</string>
+    <string name="notif_unlocked">Camera unlocked</string>
+    <string name="notif_fake">Camera locked · fake location detected</string>
+</resources>

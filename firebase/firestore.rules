@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// CamShield Firestore security rules (GP2, revised after the examiners' feedback)
+// - Administrators: an email/password account counts as an administrator only if a document
+//   admins/{uid} exists. That document can only be created in the Firebase console, never by an app.
+// - Phones: sign in anonymously. A phone becomes a managed device only by redeeming a valid,
+//   unused, unexpired pairing code in the same batch that creates its device document.
+// - Each phone can read and write only its own device document and add only its own events.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isPairedDevice() {
+      return signedIn() && exists(/databases/$(database)/documents/devices/$(request.auth.uid));
+    }
+
+    function pairedAfterThisWrite() {
+      return signedIn() && existsAfter(/databases/$(database)/documents/devices/$(request.auth.uid));
+    }
+
+    // Administrator allow-list: read your own entry only; written only from the Firebase console
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Restricted zones: administrators and paired phones read them; only administrators write
+    match /zones/{zoneId} {
+      allow read: if isAdmin() || isPairedDevice();
+      allow write: if isAdmin();
+    }
+
+    // One-time pairing codes
+    match /pairingCodes/{code} {
+      allow list, create, delete: if isAdmin();
+      // A phone may read a code only while it is unused and not expired (it must already know the 6 digits)
+      allow get: if isAdmin()
+        || (signedIn() && resource.data.used == false && resource.data.expiresAt > request.time);
+      // Redeem: only an unused, unexpired code, only for the caller, only the two fields,
+      // and only together with the caller's new device document (same batch)
+      allow update: if signedIn()
+        && resource.data.used == false
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'deviceId'])
+        && request.resource.data.used == true
+        && request.resource.data.deviceId == request.auth.uid
+        && pairedAfterThisWrite();
+    }
+
+    // Devices: the document id is the phone's anonymous user id
+    match /devices/{deviceId} {
+      allow list: if isAdmin();
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == deviceId);
+      // Created only while redeeming a pairing code in the same batch (or by an administrator)
+      allow create: if isAdmin() || signedIn()
+        && request.auth.uid == deviceId
+        && request.resource.data.pairingCode is string
+        && get(/databases/$(database)/documents/pairingCodes/$(request.resource.data.pairingCode)).data.used == false
+        && getAfter(/databases/$(database)/documents/pairingCodes/$(request.resource.data.pairingCode)).data.deviceId == request.auth.uid;
+      // A phone updates only its own status; the employee link fields cannot be changed
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == deviceId
+            && !request.resource.data.diff(resource.data).affectedKeys()
+                 .hasAny(['authUid', 'employeeName', 'employeeId', 'pairingCode', 'pairedAt']));
+      allow delete: if isAdmin();
+    }
+
+    // Event log: paired phones add events about themselves; only administrators read
+    match /events/{eventId} {
+      allow read: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.deviceId == request.auth.uid
+        && pairedAfterThisWrite();
+    }
+  }
+}

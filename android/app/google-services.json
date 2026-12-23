@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "593796008062",
+    "project_id": "camshield-7bb4d",
+    "storage_bucket": "camshield-7bb4d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:593796008062:android:533b174f7e180c9676702f",
+        "android_client_info": {
+          "package_name": "com.camshield.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEHE5Q4Zj3l0arowdplmjn8EH8OPlApKo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
